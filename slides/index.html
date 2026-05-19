@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valor Church — Slide Templates</title>
+<style>
+  @font-face {
+    font-family: 'Archivo';
+    src: url('../fonts/Archivo-VariableFont_wdth_wght.ttf') format('truetype-variations'),
+         url('../fonts/Archivo-VariableFont_wdth_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-stretch: 62.5% 125%;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Archivo';
+    src: url('../fonts/Archivo-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'),
+         url('../fonts/Archivo-Italic-VariableFont_wdth_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-stretch: 62.5% 125%;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'PT Serif';
+    src: url('../fonts/PTSerif-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'PT Serif';
+    src: url('../fonts/PTSerif-Italic.ttf') format('truetype');
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: 'PT Serif';
+    src: url('../fonts/PTSerif-Bold.ttf') format('truetype');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'PT Serif';
+    src: url('../fonts/PTSerif-BoldItalic.ttf') format('truetype');
+    font-weight: 700; font-style: italic; font-display: swap;
+  }
+  :root {
+    --black: #0d0d0d;
+    --dark: #1a1a1a;
+    --burgundy: #4D3033;
+    --khaki: #b5a97a;
+    --khaki-dim: #8a7a55;
+    --white: #ffffff;
+    --off-white: #f7f4f0;
+    --warm-mid: #ede8e0;
+    --rule-warm: #cdc5bb;
+    --body-text: #2e2e2e;
+    --subtext: #aaaaaa;
+
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'PT Serif', Georgia, serif;
+  }
+  html, body { margin: 0; padding: 0; background: #000; }
+  deck-stage section {
+    width: 1920px; height: 1080px;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-body);
+    color: var(--body-text);
+    box-sizing: border-box;
+  }
+  /* Mode 1 (Dark Authority) base */
+  .m1 { background: var(--black); color: var(--white); }
+  .m1 .strip-top { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--khaki); }
+  .m1 .rail-left { position: absolute; top: 0; left: 0; bottom: 0; width: 12px; background: var(--burgundy); }
+  .m1 .ghost {
+    position: absolute;
+    right: -120px; top: -40px;
+    height: 1200px;
+    opacity: 0.10;
+    pointer-events: none;
+  }
+  .m1 .label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--khaki);
+    text-transform: uppercase;
+  }
+  .m1 .label-rule { width: 200px; height: 1px; background: #333; margin-top: 14px; }
+  .m1 .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 156px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .m1 .display-sm {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 112px;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .m1 .framing {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--khaki);
+    line-height: 1.4;
+  }
+  .m1 .footer-row {
+    position: absolute;
+    left: 88px; right: 88px; bottom: 56px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .m1 .wordmark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 0;
+  }
+  .m1 .tagline {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--khaki);
+  }
+  .m1 .meta {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: var(--subtext);
+  }
+
+  /* Mode 2 (Warm Clarity) base */
+  .m2 { background: var(--off-white); color: var(--body-text); }
+  .m2 .header-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 130px;
+    background: var(--dark);
+    display: flex; align-items: center;
+    padding: 0 88px;
+  }
+  .m2 .header-rule {
+    position: absolute; top: 130px; left: 0; right: 0;
+    height: 5px; background: var(--khaki);
+  }
+  .m2 .rail-left {
+    position: absolute; top: 135px; left: 0; bottom: 0; width: 14px;
+    background: var(--burgundy);
+  }
+  .m2 .wordmark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--white);
+  }
+  .m2 .tagline {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--khaki);
+    margin-left: 24px;
+  }
+  .m2 .doc-label {
+    margin-left: auto;
+    text-align: right;
+  }
+  .m2 .doc-label .top {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: var(--khaki);
+    text-transform: uppercase;
+  }
+  .m2 .doc-label .sub {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--subtext);
+    margin-top: 8px;
+  }
+  .m2 .content {
+    position: absolute;
+    top: 220px;
+    left: 100px;
+    right: 100px;
+    bottom: 100px;
+  }
+  .m2 .label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--burgundy);
+    text-transform: uppercase;
+  }
+  .m2 .series {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 88px;
+    line-height: 1;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    margin-top: 28px;
+  }
+  .m2 .double-rule {
+    position: relative;
+    height: 12px;
+    margin: 36px 0;
+  }
+  .m2 .double-rule::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0;
+    height: 2px; background: var(--khaki);
+  }
+  .m2 .double-rule::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 10px;
+    height: 1px; background: var(--dark);
+  }
+  .m2 .body {
+    font-family: var(--font-body);
+    font-size: 30px;
+    line-height: 1.55;
+    color: var(--body-text);
+    max-width: 1400px;
+  }
+  .m2 .question {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.35;
+    color: var(--dark);
+  }
+  .m2 .footer-row {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: var(--dark);
+    display: flex; align-items: center;
+    padding: 0 88px;
+  }
+  .m2 .footer-row::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -5px;
+    height: 5px; background: var(--khaki);
+  }
+  .m2 .footer-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: var(--khaki);
+    text-transform: uppercase;
+  }
+  .m2 .footer-meta {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--white);
+  }
+
+  /* Specific slides */
+  .title-stack {
+    position: absolute;
+    left: 100px;
+    top: 250px;
+    right: 100px;
+  }
+  .quote-stack {
+    position: absolute;
+    left: 100px; right: 460px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 56px;
+    row-gap: 36px;
+    margin-top: 56px;
+  }
+  .agenda-grid .num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+  .agenda-grid .name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--dark);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .agenda-grid .desc {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--body-text);
+    margin-top: 8px;
+  }
+  .scripture-passage {
+    font-family: var(--font-body);
+    font-size: 56px;
+    line-height: 1.45;
+    color: var(--white);
+    max-width: 1500px;
+  }
+  .scripture-ref {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.18em;
+    color: var(--khaki);
+    text-transform: uppercase;
+    margin-top: 48px;
+  }
+  .callout-card {
+    background: var(--warm-mid);
+    border-left: 20px solid var(--burgundy);
+    padding: 56px 64px;
+    max-width: 1500px;
+  }
+  .callout-card .head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .callout-card .body {
+    font-family: var(--font-body);
+    font-size: 36px;
+    line-height: 1.45;
+    color: var(--dark);
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 56px;
+  }
+  .compare-col {
+    background: var(--white);
+    padding: 48px;
+    border: 1px solid var(--rule-warm);
+  }
+  .compare-col.accent { background: var(--warm-mid); border-left: 20px solid var(--burgundy); border-top:0;border-right:0;border-bottom:0; }
+  .compare-col .head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .compare-col .title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 44px;
+    text-transform: uppercase;
+    color: var(--dark);
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .compare-col .body {
+    font-family: var(--font-body);
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--body-text);
+  }
+  .closer-stack {
+    position: absolute;
+    left: 100px; right: 100px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+  }
+  .closer-stack .motto {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 156px;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  .closer-stack .lockup {
+    margin-top: 80px;
+  }
+  .closer-stack .lockup img {
+    height: 96px;
+  }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- 01 TITLE -->
+  <section data-screen-label="01 Title — Mode 1" class="m1">
+    <div class="strip-top"></div>
+    <div class="rail-left"></div>
+    <img class="ghost" src="../assets/logo/mark-light.png" alt="">
+    <div style="position:absolute;left:100px;top:120px;">
+      <div class="label">SERMON SERIES &nbsp; · &nbsp; WEEK 03</div>
+      <div class="label-rule"></div>
+    </div>
+    <div class="title-stack">
+      <div class="display">RESILIENT<br>FAITH</div>
+      <div class="framing" style="margin-top:48px;max-width:1100px;">Built, not absorbed. A study in Paul's letter to the Ephesians, gathered around what Christ has already done.</div>
+    </div>
+    <div class="footer-row">
+      <img src="../assets/logo/horizontal-light.png" alt="" style="height:48px;">
+      <div class="meta">valor.church &nbsp;·&nbsp; Sundays at 10a</div>
+    </div>
+  </section>
+
+  <!-- 02 AGENDA / FOUR PILLARS -->
+  <section data-screen-label="02 Four Pillars — Mode 2" class="m2">
+    <div class="header-bar">
+      <div class="wordmark">VALOR</div>
+      <div class="tagline">Stop Drifting. Build Resilient Faith.</div>
+      <div class="doc-label">
+        <div class="top">THE FOUR PILLARS</div>
+        <div class="sub">What we are. What we are not.</div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+    <div class="rail-left"></div>
+    <div class="content">
+      <div class="label">FOUNDATIONS</div>
+      <div class="series">FOUR PILLARS</div>
+      <div class="double-rule"></div>
+      <div class="agenda-grid">
+        <div class="num">01</div>
+        <div><div class="name">UNAPOLOGETIC PREACHING</div><div class="desc">Proclaiming the authority of God's Word. 2 Tim 4:2.</div></div>
+        <div class="num">02</div>
+        <div><div class="name">UNASHAMED WORSHIP</div><div class="desc">Lifting high the name of Jesus. John 4:24.</div></div>
+        <div class="num">03</div>
+        <div><div class="name">UNAFRAID WITNESS</div><div class="desc">Sharing the good news in truth and love. Eph 6:19–20.</div></div>
+        <div class="num">04</div>
+        <div><div class="name">UNCEASING PRAYER</div><div class="desc">Believing firmly in the power of prayer. Eph 6:18.</div></div>
+      </div>
+    </div>
+    <div class="footer-row">
+      <div class="footer-label">NEXT STEP &nbsp; · &nbsp; JOIN A GROUP</div>
+      <div class="footer-meta">valor.church &nbsp;·&nbsp; @myvalorchurchco</div>
+    </div>
+  </section>
+
+  <!-- 03 SCRIPTURE — Mode 1 -->
+  <section data-screen-label="03 Scripture — Mode 1" class="m1">
+    <div class="strip-top"></div>
+    <div class="rail-left"></div>
+    <img class="ghost" src="../assets/logo/mark-light.png" alt="">
+    <div style="position:absolute;left:100px;top:120px;">
+      <div class="label">SCRIPTURE &nbsp; · &nbsp; EPHESIANS 6:10–13</div>
+      <div class="label-rule"></div>
+    </div>
+    <div class="quote-stack">
+      <div class="scripture-passage">"Finally, be strong in the Lord and in the strength of his might. Put on the whole armor of God, that you may be able to stand against the schemes of the devil."</div>
+      <div class="scripture-ref">EPHESIANS 6:10–11 &nbsp; · &nbsp; ESV</div>
+    </div>
+    <div class="footer-row">
+      <img src="../assets/logo/horizontal-light.png" alt="" style="height:48px;">
+      <div class="meta">Resilient Faith &nbsp;·&nbsp; valor.church</div>
+    </div>
+  </section>
+
+  <!-- 04 BIG QUOTE — Mode 1 -->
+  <section data-screen-label="04 Big Quote — Mode 1" class="m1">
+    <div class="strip-top"></div>
+    <div class="rail-left"></div>
+    <img class="ghost" src="../assets/logo/mark-light.png" alt="">
+    <div style="position:absolute;left:100px;top:120px;">
+      <div class="label">SERIES THESIS</div>
+      <div class="label-rule"></div>
+    </div>
+    <div class="quote-stack">
+      <div class="display-sm">RESILIENT FAITH IS BUILT, NOT ABSORBED.</div>
+      <div class="framing" style="margin-top:48px;">Paul roots the exhortation in what Christ has already done. Not in what we must work up.</div>
+    </div>
+    <div class="footer-row">
+      <img src="../assets/logo/horizontal-light.png" alt="" style="height:48px;">
+      <div class="meta">Resilient Faith &nbsp;·&nbsp; Week 03</div>
+    </div>
+  </section>
+
+  <!-- 05 COMPARISON — Mode 2 -->
+  <section data-screen-label="05 Comparison — Mode 2" class="m2">
+    <div class="header-bar">
+      <div class="wordmark">VALOR</div>
+      <div class="tagline">Stop Drifting. Build Resilient Faith.</div>
+      <div class="doc-label">
+        <div class="top">SERMON NOTES</div>
+        <div class="sub">Resilient Faith · Week 03</div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+    <div class="rail-left"></div>
+    <div class="content">
+      <div class="label">HEAD — UNDERSTANDING THE TEXT</div>
+      <div class="series" style="font-size:64px;">DRIFTING VS. BUILDING</div>
+      <div class="double-rule"></div>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="head">DRIFTING FAITH</div>
+          <div class="title">REACTIVE.<br>ABSORBED.<br>FRAGILE.</div>
+          <div class="body">Shaped by what we consume. Strong on quiet weeks, brittle when pressure comes. Hopes Christ is enough; doesn't yet stand on it.</div>
+        </div>
+        <div class="compare-col accent">
+          <div class="head">RESILIENT FAITH</div>
+          <div class="title">RECEIVED.<br>BUILT.<br>READY.</div>
+          <div class="body">Shaped by the gospel. Stands on what Christ has done. Holds in the trial because it was forged before the trial arrived.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-row">
+      <div class="footer-label">NEXT STEP &nbsp; · &nbsp; OPEN YOUR BIBLE TO EPHESIANS 6</div>
+      <div class="footer-meta">valor.church</div>
+    </div>
+  </section>
+
+  <!-- 06 CALLOUT / KEY POINT — Mode 2 -->
+  <section data-screen-label="06 Key Point — Mode 2" class="m2">
+    <div class="header-bar">
+      <div class="wordmark">VALOR</div>
+      <div class="tagline">Stop Drifting. Build Resilient Faith.</div>
+      <div class="doc-label">
+        <div class="top">SERMON RECAP</div>
+        <div class="sub">Resilient Faith · Week 03</div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+    <div class="rail-left"></div>
+    <div class="content">
+      <div class="label">HEART — RESPONDING TO THE TEXT</div>
+      <div class="series" style="font-size:72px;">THE KEY POINT</div>
+      <div class="double-rule"></div>
+      <div class="callout-card" style="margin-top:60px;">
+        <div class="head">SERMON RECAP</div>
+        <div class="body">Paul does not exhort the Ephesians to manufacture strength. He commands them to be strong <em>in the Lord and in the strength of his might.</em> The armor is given. Our work is to put it on.</div>
+      </div>
+      <div class="question" style="margin-top:80px;max-width:1500px;">Where, this week, will you stop trying to manufacture strength and start receiving it?</div>
+    </div>
+    <div class="footer-row">
+      <div class="footer-label">NEXT STEP &nbsp; · &nbsp; SMALL GROUP THURSDAY 7P</div>
+      <div class="footer-meta">valor.church &nbsp;·&nbsp; @myvalorchurchco</div>
+    </div>
+  </section>
+
+  <!-- 07 CLOSER — Mode 1 -->
+  <section data-screen-label="07 Closer — Mode 1" class="m1">
+    <div class="strip-top"></div>
+    <div class="rail-left"></div>
+    <img class="ghost" src="../assets/logo/mark-light.png" alt="" style="right:auto;left:-180px;top:-40px;opacity:0.08;">
+    <div class="closer-stack">
+      <div class="motto">ALL FOR HIM.<br>ALL EXCELLENT.<br>ALL IN.</div>
+      <div class="lockup">
+        <img src="../assets/logo/horizontal-light.png" alt="">
+      </div>
+    </div>
+    <div class="footer-row">
+      <div class="meta" style="margin-left:0;">11500 W 84th Ave &nbsp;·&nbsp; Arvada, CO 80005</div>
+      <div class="meta">valor.church &nbsp;·&nbsp; Sundays at 10a</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

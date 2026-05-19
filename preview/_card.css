@@ -1,0 +1,95 @@
+/* Shared base for preview cards. Each card is its own HTML file,
+   sized to fit within the registered viewport (700 wide, varying heights). */
+@import url('../colors_and_type.css');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  color: var(--body-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  width: 700px;
+  box-sizing: border-box;
+}
+
+.card {
+  padding: 24px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.card--dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.card--warm {
+  background: var(--off-white);
+  color: var(--body-text);
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.row--center { align-items: center; }
+.row--spread { justify-content: space-between; }
+
+.col { display: flex; flex-direction: column; gap: 8px; }
+
+.muted {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.muted--khaki { color: var(--khaki); }
+.muted--subtle { color: var(--subtext); }
+
+.token {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  color: var(--body-text);
+}
+
+.token--on-dark { color: var(--khaki); }
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--body-text);
+}
+
+.swatch__chip {
+  width: 100%;
+  height: 56px;
+  border-radius: 0;
+}
+
+.swatch__name { color: var(--dark); }
+.swatch__hex {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  color: var(--body-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.swatch--on-dark .swatch__name { color: var(--white); }
+.swatch--on-dark .swatch__hex { color: var(--khaki); }

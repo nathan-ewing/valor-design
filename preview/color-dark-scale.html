@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dark Scale</title>
+<link rel="stylesheet" href="_card.css">
+</head><body>
+<div class="card card--dark" style="padding:0;">
+  <!-- BLACK is the canvas itself -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+    <!-- BLACK — canvas role -->
+    <div style="background:#0d0d0d;padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #232323;">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:10px;letter-spacing:0.14em;color:#b5a97a;text-transform:uppercase;">BLACK · CANVAS</div>
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffffff;margin-top:6px;">#0d0d0d</div>
+      </div>
+      <div style="font-family:var(--font-body);font-style:italic;font-size:11px;color:#aaaaaa;">Mode 1 background.</div>
+    </div>
+
+    <!-- DARK — solid bar role (headers/footers) -->
+    <div style="background:#0d0d0d;padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:10px;letter-spacing:0.14em;color:#b5a97a;text-transform:uppercase;">DARK · FILL BAR</div>
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffffff;margin-top:6px;">#1a1a1a</div>
+      </div>
+      <div style="background:#1a1a1a;height:32px;border-left:4px solid #b5a97a;display:flex;align-items:center;padding:0 12px;">
+        <span style="font-family:var(--font-display);font-weight:900;font-size:11px;color:#ffffff;letter-spacing:0.04em;">HEADER · FOOTER · BANDS</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:1px;background:#232323;"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+    <!-- GHOST — outline stroke role -->
+    <div style="background:#0d0d0d;padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #232323;position:relative;overflow:hidden;">
+      <div style="position:relative;z-index:1;">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:10px;letter-spacing:0.14em;color:#b5a97a;text-transform:uppercase;">GHOST · STROKE</div>
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffffff;margin-top:6px;">#232323</div>
+      </div>
+      <div style="font-family:var(--font-body);font-style:italic;font-size:11px;color:#aaaaaa;position:relative;z-index:1;">Fallback V-mark outline.</div>
+      <!-- Visible stroke sample -->
+      <svg viewBox="0 0 80 80" width="80" height="80" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:1;">
+        <path d="M10 14 L40 70 L70 14 L60 14 L40 54 L20 14 Z" fill="none" stroke="#232323" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <!-- SUBTEXT — caption role -->
+    <div style="background:#0d0d0d;padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:10px;letter-spacing:0.14em;color:#b5a97a;text-transform:uppercase;">SUBTEXT · CAPTION</div>
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffffff;margin-top:6px;">#aaaaaa</div>
+      </div>
+      <div style="font-family:var(--font-body);font-size:12px;color:#aaaaaa;">Resilient Faith &nbsp;·&nbsp; valor.church &nbsp;·&nbsp; Week 03</div>
+    </div>
+  </div>
+
+  <div style="padding:14px 24px;background:#0d0d0d;border-top:1px solid #232323;font-family:var(--font-body);font-style:italic;font-size:12px;color:#b5a97a;">Each value occupies a different structural role — the visual difference comes from how it&rsquo;s used, not just its hue.</div>
+</div>
+</body></html>
